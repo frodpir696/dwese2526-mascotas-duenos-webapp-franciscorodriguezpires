@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments/head :: head(#{msg.page.pets.detail.title})"></head>
+<body class="d-flex flex-column h-100">
+<header th:replace="fragments/header :: header"></header>
+
+<main class="form-page">
+    <div class="form-card">
+        <h1>
+            <span th:text="#{msg.pet-detail.title}"></span>:
+            <span th:text="${pet.name}"></span>
+        </h1>
+
+        <div class="mt-3">
+            <h2 class="h5" th:text="#{msg.pet-detail.section.petData}"></h2>
+            <dl class="row">
+                <dt class="col-sm-4" th:text="#{msg.pet-detail.field.id}"></dt>
+                <dd class="col-sm-8" th:text="${pet.id}"></dd>
+
+                <dt class="col-sm-4" th:text="#{msg.pet-detail.field.microchip}"></dt>
+                <dd class="col-sm-8" th:text="${pet.microchipCode}"></dd>
+
+                <dt class="col-sm-4" th:text="#{msg.pet-detail.field.name}"></dt>
+                <dd class="col-sm-8" th:text="${pet.name}"></dd>
+
+                <dt class="col-sm-4" th:text="#{msg.pet-detail.field.species}"></dt>
+                <dd class="col-sm-8" th:text="${pet.species}"></dd>
+
+                <dt class="col-sm-4" th:text="#{msg.pet-detail.field.breed}"></dt>
+                <dd class="col-sm-8" th:text="${pet.breed}"></dd>
+
+                <dt class="col-sm-4" th:text="#{msg.pet-detail.field.birthDate}"></dt>
+                <dd class="col-sm-8" th:text="${pet.birthDate != null ? #temporals.format(pet.birthDate, 'dd/MM/yyyy') : '-'}"></dd>
+            </dl>
+        </div>
+
+        <div class="mt-4">
+            <h2 class="h5" th:text="#{msg.pet-detail.section.owner}"></h2>
+
+            <div th:if="${pet.ownerId == null}" class="alert alert-info" th:text="#{msg.pet-detail.owner.empty}"></div>
+
+            <div th:if="${pet.ownerId != null}">
+                <dl class="row">
+                    <dt class="col-sm-4" th:text="#{msg.pet-detail.owner.field.id}"></dt>
+                    <dd class="col-sm-8" th:text="${pet.ownerId}"></dd>
+
+                    <dt class="col-sm-4" th:text="#{msg.pet-detail.owner.field.documentNumber}"></dt>
+                    <dd class="col-sm-8" th:text="${pet.ownerDocumentNumber}"></dd>
+
+                    <dt class="col-sm-4" th:text="#{msg.pet-detail.owner.field.fullName}"></dt>
+                    <dd class="col-sm-8" th:text="${pet.ownerFullName}"></dd>
+
+                    <dt class="col-sm-4" th:text="#{msg.pet-detail.owner.field.email}"></dt>
+                    <dd class="col-sm-8" th:text="${pet.ownerEmail}"></dd>
+
+                    <dt class="col-sm-4" th:text="#{msg.pet-detail.owner.field.phoneNumber}"></dt>
+                    <dd class="col-sm-8" th:text="${pet.ownerPhoneNumber}"></dd>
+
+                    <dt class="col-sm-4" th:text="#{msg.pet-detail.owner.field.address}"></dt>
+                    <dd class="col-sm-8" th:text="${pet.ownerAddress}"></dd>
+                </dl>
+                <a class="btn btn-sm btn-outline-primary me-2" th:href="@{/owners/detail(id=${pet.ownerId})}" th:text="#{msg.pet-detail.owner.viewDetail}"></a>
+            </div>
+        </div>
+
+        <div class="mt-4">
+            <a class="btn btn-secondary" th:href="@{/pets}" th:text="#{msg.pet-detail.action.back}"></a>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="fragments/footer :: footer"></footer>
+<div th:replace="fragments/scripts :: scripts"></div>
+</body>
+</html>

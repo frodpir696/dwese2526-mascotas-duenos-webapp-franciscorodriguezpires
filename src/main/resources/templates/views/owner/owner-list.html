@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments/head :: head(#{msg.page.owners.list.title})"></head>
+<body class="d-flex flex-column h-100">
+<header th:replace="fragments/header :: header"></header>
+
+<main class="list-page">
+    <div class="list-card">
+        <h1 th:text="#{msg.owner-list.title}"></h1>
+        <a th:href="@{/owners/new}" class="btn btn-success" th:text="#{msg.owner-list.add}"></a>
+        <div th:if="${errorMessage}" class="alert alert-danger" th:text="${errorMessage}"></div>
+
+        <table class="table table-bordered table-striped mt-3">
+            <thead>
+            <tr>
+                <th th:text="#{msg.owner-list.id}"></th>
+                <th th:text="#{msg.owner-list.documentNumber}"></th>
+                <th th:with="order=${page.sort.getOrderFor('fullName')}, dir=${order != null ? order.direction.name().toLowerCase() : 'asc'}, nextDir=${dir == 'asc' ? 'desc' : 'asc'}">
+                    <a class="text-decoration-none" th:href="@{/owners(page=${page.number}, size=${page.size}, sort=${'fullName,' + nextDir})}">
+                        <span th:text="#{msg.owner-list.fullName}"></span>
+                        <span class="ms-1" th:if="${order != null}" th:text="${dir == 'asc'} ? '▲' : '▼'"></span>
+                    </a>
+                </th>
+                <th th:text="#{msg.owner-list.email}"></th>
+                <th th:text="#{msg.owner-list.phoneNumber}"></th>
+                <th th:text="#{msg.owner-list.actions}"></th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="owner : ${page.content}">
+                <td th:text="${owner.id}"></td>
+                <td th:text="${owner.documentNumber}"></td>
+                <td th:text="${owner.fullName}"></td>
+                <td th:text="${owner.email}"></td>
+                <td th:text="${owner.phoneNumber}"></td>
+                <td>
+                    <a th:href="@{/owners/detail(id=${owner.id})}" class="btn btn-outline-secondary btn-sm" th:text="#{msg.owner-list.viewDetail}"></a>
+                    <a th:href="@{/owners/edit(id=${owner.id})}" class="btn btn-primary btn-sm me-1" th:text="#{msg.owner-list.edit}"></a>
+                    <form th:action="@{/owners/delete}" method="post" class="d-inline">
+                        <input type="hidden" name="id" th:value="${owner.id}" />
+                        <button type="submit" class="btn btn-danger btn-sm" th:onclick="|return confirm('#{msg.owner-list.confirm}')|" th:text="#{msg.owner-list.delete}"></button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+
+        <div class="d-flex justify-content-between align-items-center mt-3" th:if="${page.totalPages > 0}">
+            <div>
+                <span th:text="#{msg.pagination.info(${page.number + 1}, ${page.totalPages}, ${page.totalElements})}"></span>
+            </div>
+            <nav th:aria-label="#{msg.pagination.aria.label}">
+                <ul class="pagination mb-0">
+                    <li class="page-item" th:classappend="${page.first} ? ' disabled'">
+                        <a class="page-link" th:href="@{/owners(page=${page.number - 1}, size=${page.size}, sort=${sortParam})}" th:aria-label="#{msg.pagination.prev}">
+                            <span aria-hidden="true">&laquo;</span>
+                        </a>
+                    </li>
+                    <li class="page-item" th:each="i : ${#numbers.sequence(0, page.totalPages - 1)}" th:classappend="${i == page.number} ? ' active'">
+                        <a class="page-link" th:text="${i + 1}" th:href="@{/owners(page=${i}, size=${page.size}, sort=${sortParam})}"></a>
+                    </li>
+                    <li class="page-item" th:classappend="${page.last} ? ' disabled'">
+                        <a class="page-link" th:href="@{/owners(page=${page.number + 1}, size=${page.size}, sort=${sortParam})}" th:aria-label="#{msg.pagination.next}">
+                            <span aria-hidden="true">&raquo;</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+
+        <a th:href="@{/}" class="btn btn-secondary" th:text="#{msg.owner-list.returnback}"></a>
+    </div>
+</main>
+
+<footer th:replace="fragments/footer :: footer"></footer>
+<div th:replace="fragments/scripts :: scripts"></div>
+</body>
+</html>

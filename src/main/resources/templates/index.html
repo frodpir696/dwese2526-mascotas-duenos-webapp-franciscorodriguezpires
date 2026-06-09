@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments/head :: head(#{msg.page.home.title})"></head>
+
+<body class="d-flex flex-column h-100">
+<header th:replace="fragments/header :: header"></header>
+
+<main class="position-relative bg-light" style="height: 100vh;">
+    <div class="position-absolute top-50 start-50 translate-middle text-center px-3">
+        <h1 class="display-4 fw-bold" th:text="#{msg.app.name}">Mascotas y Dueños</h1>
+        <p class="lead text-muted mb-4" th:text="#{msg.home.description}">
+            Aplicación web para gestionar mascotas y sus propietarios con Spring Boot, JPA y Thymeleaf.
+        </p>
+        <div class="d-flex justify-content-center gap-3 flex-wrap">
+            <a class="btn btn-primary btn-lg" th:href="@{/pets}" th:text="#{msg.home.pets}">Ver mascotas</a>
+            <a class="btn btn-outline-secondary btn-lg" th:href="@{/owners}" th:text="#{msg.home.owners}">Ver dueños</a>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="fragments/footer :: footer"></footer>
+<div th:replace="fragments/scripts :: scripts"></div>
+</body>
+</html>
