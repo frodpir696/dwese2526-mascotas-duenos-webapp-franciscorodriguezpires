@@ -1,6 +1,6 @@
-package org.iesalixar.daw2.franciscorodriguezpires.dwese2526_mascotas_duenos_webapp_franciscorodriguezpires.dao;
+package org.iesalixar.daw2.franciscorodriguezpires.webapp.dao;
 
-import org.iesalixar.daw2.franciscorodriguezpires.dwese2526_mascotas_duenos_webapp_franciscorodriguezpires.entities.Pet;
+import org.iesalixar.daw2.franciscorodriguezpires.webapp.entities.Pet;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 

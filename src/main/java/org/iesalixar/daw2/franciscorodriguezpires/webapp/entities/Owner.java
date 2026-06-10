@@ -1,4 +1,4 @@
-package org.iesalixar.daw2.franciscorodriguezpires.dwese2526_mascotas_duenos_webapp_franciscorodriguezpires.entities;
+package org.iesalixar.daw2.franciscorodriguezpires.webapp.entities;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

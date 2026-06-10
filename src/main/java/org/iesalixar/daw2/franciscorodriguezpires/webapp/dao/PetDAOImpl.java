@@ -1,9 +1,8 @@
-package org.iesalixar.daw2.franciscorodriguezpires.dwese2526_mascotas_duenos_webapp_franciscorodriguezpires.dao.impl;
+package org.iesalixar.daw2.franciscorodriguezpires.webapp.dao;
 
 import lombok.RequiredArgsConstructor;
-import org.iesalixar.daw2.franciscorodriguezpires.dwese2526_mascotas_duenos_webapp_franciscorodriguezpires.dao.PetDAO;
-import org.iesalixar.daw2.franciscorodriguezpires.dwese2526_mascotas_duenos_webapp_franciscorodriguezpires.entities.Pet;
-import org.iesalixar.daw2.franciscorodriguezpires.dwese2526_mascotas_duenos_webapp_franciscorodriguezpires.repositories.PetRepository;
+import org.iesalixar.daw2.franciscorodriguezpires.webapp.entities.Pet;
+import org.iesalixar.daw2.franciscorodriguezpires.webapp.repositories.PetRepository;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Repository;

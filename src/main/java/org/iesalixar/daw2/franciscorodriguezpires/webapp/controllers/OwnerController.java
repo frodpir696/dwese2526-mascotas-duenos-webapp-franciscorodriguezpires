@@ -1,17 +1,17 @@
-package org.iesalixar.daw2.franciscorodriguezpires.dwese2526_mascotas_duenos_webapp_franciscorodriguezpires.controllers;
+package org.iesalixar.daw2.franciscorodriguezpires.webapp.controllers;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.iesalixar.daw2.franciscorodriguezpires.dwese2526_mascotas_duenos_webapp_franciscorodriguezpires.dao.OwnerDAO;
-import org.iesalixar.daw2.franciscorodriguezpires.dwese2526_mascotas_duenos_webapp_franciscorodriguezpires.dao.PetDAO;
-import org.iesalixar.daw2.franciscorodriguezpires.dwese2526_mascotas_duenos_webapp_franciscorodriguezpires.dtos.OwnerCreateDTO;
-import org.iesalixar.daw2.franciscorodriguezpires.dwese2526_mascotas_duenos_webapp_franciscorodriguezpires.dtos.OwnerDTO;
-import org.iesalixar.daw2.franciscorodriguezpires.dwese2526_mascotas_duenos_webapp_franciscorodriguezpires.dtos.OwnerDetailDTO;
-import org.iesalixar.daw2.franciscorodriguezpires.dwese2526_mascotas_duenos_webapp_franciscorodriguezpires.dtos.OwnerUpdateDTO;
-import org.iesalixar.daw2.franciscorodriguezpires.dwese2526_mascotas_duenos_webapp_franciscorodriguezpires.dtos.PetDTO;
-import org.iesalixar.daw2.franciscorodriguezpires.dwese2526_mascotas_duenos_webapp_franciscorodriguezpires.entities.Owner;
-import org.iesalixar.daw2.franciscorodriguezpires.dwese2526_mascotas_duenos_webapp_franciscorodriguezpires.mappers.OwnerMapper;
-import org.iesalixar.daw2.franciscorodriguezpires.dwese2526_mascotas_duenos_webapp_franciscorodriguezpires.mappers.PetMapper;
+import org.iesalixar.daw2.franciscorodriguezpires.webapp.dao.OwnerDAO;
+import org.iesalixar.daw2.franciscorodriguezpires.webapp.dao.PetDAO;
+import org.iesalixar.daw2.franciscorodriguezpires.webapp.dtos.OwnerCreateDTO;
+import org.iesalixar.daw2.franciscorodriguezpires.webapp.dtos.OwnerDTO;
+import org.iesalixar.daw2.franciscorodriguezpires.webapp.dtos.OwnerDetailDTO;
+import org.iesalixar.daw2.franciscorodriguezpires.webapp.dtos.OwnerUpdateDTO;
+import org.iesalixar.daw2.franciscorodriguezpires.webapp.dtos.PetDTO;
+import org.iesalixar.daw2.franciscorodriguezpires.webapp.entities.Owner;
+import org.iesalixar.daw2.franciscorodriguezpires.webapp.mappers.OwnerMapper;
+import org.iesalixar.daw2.franciscorodriguezpires.webapp.mappers.PetMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.context.MessageSource;
@@ -22,6 +22,7 @@ import org.springframework.data.web.PageableDefault;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -93,6 +94,7 @@ public class OwnerController {
 	}
 
 	@GetMapping("/new")
+	@PreAuthorize("hasRole('ADMIN')")
 	public String showNewForm(Model model) {
 		model.addAttribute("owner", new OwnerCreateDTO());
 		model.addAttribute("editMode", false);
@@ -100,6 +102,7 @@ public class OwnerController {
 	}
 
 	@PostMapping("/insert")
+	@PreAuthorize("hasRole('ADMIN')")
 	public String insertOwner(@Valid @ModelAttribute("owner") OwnerCreateDTO ownerDTO,
 							  BindingResult result,
 							  Model model,
@@ -132,6 +135,7 @@ public class OwnerController {
 	}
 
 	@GetMapping("/edit")
+	@PreAuthorize("hasRole('ADMIN')")
 	public String showEditForm(@RequestParam("id") Long id, Model model, RedirectAttributes redirectAttributes, Locale locale) {
 		try {
 			Optional<Owner> ownerOpt = ownerDAO.findById(id);
@@ -153,6 +157,7 @@ public class OwnerController {
 	}
 
 	@PostMapping("/update")
+	@PreAuthorize("hasRole('ADMIN')")
 	public String updateOwner(@Valid @ModelAttribute("owner") OwnerUpdateDTO ownerDTO,
 							  BindingResult result,
 							  Model model,
@@ -192,6 +197,7 @@ public class OwnerController {
 	}
 
 	@PostMapping("/delete")
+	@PreAuthorize("hasRole('ADMIN')")
 	public String deleteOwner(@RequestParam("id") Long id, RedirectAttributes redirectAttributes, Locale locale) {
 		try {
 			Optional<Owner> ownerOpt = ownerDAO.findById(id);

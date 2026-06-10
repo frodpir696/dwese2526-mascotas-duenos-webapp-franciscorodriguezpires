@@ -1,3 +1,14 @@
+INSERT IGNORE INTO users (username, password, enabled) VALUES
+('admin', '$2a$12$HnF3pSI.kpCNujmMgcQDA.fbGt2TFPbmMDH.rT4wUKLvOKEzsvlTC', TRUE),
+('user', '$2a$12$HnF3pSI.kpCNujmMgcQDA.fbGt2TFPbmMDH.rT4wUKLvOKEzsvlTC', TRUE),
+('fr4nc15c0737@gmail.com', '$2a$12$HnF3pSI.kpCNujmMgcQDA.fbGt2TFPbmMDH.rT4wUKLvOKEzsvlTC', TRUE);
+
+INSERT IGNORE INTO authorities (username, authority) VALUES
+('admin', 'ROLE_ADMIN'),
+('user', 'ROLE_USER'),
+('fr4nc15c0737@gmail.com', 'ROLE_ADMIN'),
+('fr4nc15c0737@gmail.com', 'ROLE_USER');
+
 INSERT IGNORE INTO owners (id, document_number, full_name, email, phone_number, address) VALUES
 (1, '12345678A', 'Laura García', 'laura.garcia@mail.com', '600111222', 'Calle Mayor 1, Sevilla'),
 (2, '23456789B', 'Pedro Sánchez', 'pedro.sanchez@mail.com', '600222333', 'Avenida del Parque 23, Málaga'),

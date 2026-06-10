@@ -1,18 +1,18 @@
-package org.iesalixar.daw2.franciscorodriguezpires.dwese2526_mascotas_duenos_webapp_franciscorodriguezpires.controllers;
+package org.iesalixar.daw2.franciscorodriguezpires.webapp.controllers;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.iesalixar.daw2.franciscorodriguezpires.dwese2526_mascotas_duenos_webapp_franciscorodriguezpires.dao.OwnerDAO;
-import org.iesalixar.daw2.franciscorodriguezpires.dwese2526_mascotas_duenos_webapp_franciscorodriguezpires.dao.PetDAO;
-import org.iesalixar.daw2.franciscorodriguezpires.dwese2526_mascotas_duenos_webapp_franciscorodriguezpires.dtos.OwnerDTO;
-import org.iesalixar.daw2.franciscorodriguezpires.dwese2526_mascotas_duenos_webapp_franciscorodriguezpires.dtos.PetCreateDTO;
-import org.iesalixar.daw2.franciscorodriguezpires.dwese2526_mascotas_duenos_webapp_franciscorodriguezpires.dtos.PetDTO;
-import org.iesalixar.daw2.franciscorodriguezpires.dwese2526_mascotas_duenos_webapp_franciscorodriguezpires.dtos.PetDetailDTO;
-import org.iesalixar.daw2.franciscorodriguezpires.dwese2526_mascotas_duenos_webapp_franciscorodriguezpires.dtos.PetUpdateDTO;
-import org.iesalixar.daw2.franciscorodriguezpires.dwese2526_mascotas_duenos_webapp_franciscorodriguezpires.entities.Owner;
-import org.iesalixar.daw2.franciscorodriguezpires.dwese2526_mascotas_duenos_webapp_franciscorodriguezpires.entities.Pet;
-import org.iesalixar.daw2.franciscorodriguezpires.dwese2526_mascotas_duenos_webapp_franciscorodriguezpires.mappers.OwnerMapper;
-import org.iesalixar.daw2.franciscorodriguezpires.dwese2526_mascotas_duenos_webapp_franciscorodriguezpires.mappers.PetMapper;
+import org.iesalixar.daw2.franciscorodriguezpires.webapp.dao.OwnerDAO;
+import org.iesalixar.daw2.franciscorodriguezpires.webapp.dao.PetDAO;
+import org.iesalixar.daw2.franciscorodriguezpires.webapp.dtos.OwnerDTO;
+import org.iesalixar.daw2.franciscorodriguezpires.webapp.dtos.PetCreateDTO;
+import org.iesalixar.daw2.franciscorodriguezpires.webapp.dtos.PetDTO;
+import org.iesalixar.daw2.franciscorodriguezpires.webapp.dtos.PetDetailDTO;
+import org.iesalixar.daw2.franciscorodriguezpires.webapp.dtos.PetUpdateDTO;
+import org.iesalixar.daw2.franciscorodriguezpires.webapp.entities.Owner;
+import org.iesalixar.daw2.franciscorodriguezpires.webapp.entities.Pet;
+import org.iesalixar.daw2.franciscorodriguezpires.webapp.mappers.OwnerMapper;
+import org.iesalixar.daw2.franciscorodriguezpires.webapp.mappers.PetMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.context.MessageSource;
@@ -23,6 +23,7 @@ import org.springframework.data.web.PageableDefault;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -69,6 +70,7 @@ public class PetController {
 	}
 
 	@GetMapping("/new")
+	@PreAuthorize("hasRole('ADMIN')")
 	public String showNewForm(Model model) {
 		model.addAttribute("pet", new PetCreateDTO());
 		model.addAttribute("editMode", false);
@@ -77,6 +79,7 @@ public class PetController {
 	}
 
 	@PostMapping("/insert")
+	@PreAuthorize("hasRole('ADMIN')")
 	public String insertPet(@Valid @ModelAttribute("pet") PetCreateDTO petDTO,
 							BindingResult result,
 							Model model,
@@ -114,6 +117,7 @@ public class PetController {
 	}
 
 	@GetMapping("/edit")
+	@PreAuthorize("hasRole('ADMIN')")
 	public String showEditForm(@RequestParam("id") Long id, Model model, RedirectAttributes redirectAttributes, Locale locale) {
 		try {
 			Optional<Pet> petOpt = petDAO.findById(id);
@@ -145,6 +149,7 @@ public class PetController {
 	}
 
 	@PostMapping("/update")
+	@PreAuthorize("hasRole('ADMIN')")
 	public String updatePet(@Valid @ModelAttribute("pet") PetUpdateDTO petDTO,
 							BindingResult result,
 							Model model,
@@ -190,6 +195,7 @@ public class PetController {
 	}
 
 	@PostMapping("/delete")
+	@PreAuthorize("hasRole('ADMIN')")
 	public String deletePet(@RequestParam("id") Long id, RedirectAttributes redirectAttributes, Locale locale) {
 		try {
 			Optional<Pet> petOpt = petDAO.findById(id);

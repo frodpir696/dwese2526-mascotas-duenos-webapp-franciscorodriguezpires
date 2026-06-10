@@ -1,0 +1,34 @@
+package org.iesalixar.daw2.franciscorodriguezpires.webapp.controllers;
+
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
+import org.springframework.test.web.servlet.MockMvc;
+
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.view;
+
+@WebMvcTest(
+		controllers = HomeController.class,
+		properties = {
+				"spring.security.oauth2.client.registration.github.client-id=test-client",
+				"spring.security.oauth2.client.registration.github.client-secret=test-secret"
+		}
+)
+@AutoConfigureMockMvc(addFilters = false)
+class HomeControllerTest {
+
+	@Autowired
+	private MockMvc mockMvc;
+
+	@Test
+	@DisplayName("GET / debe devolver la vista index")
+	void home_shouldReturnIndexView() throws Exception {
+		mockMvc.perform(get("/"))
+				.andExpect(status().isOk())
+				.andExpect(view().name("index"));
+	}
+}

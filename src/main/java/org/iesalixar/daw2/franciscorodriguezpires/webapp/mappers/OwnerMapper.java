@@ -1,11 +1,11 @@
-package org.iesalixar.daw2.franciscorodriguezpires.dwese2526_mascotas_duenos_webapp_franciscorodriguezpires.mappers;
+package org.iesalixar.daw2.franciscorodriguezpires.webapp.mappers;
 
-import org.iesalixar.daw2.franciscorodriguezpires.dwese2526_mascotas_duenos_webapp_franciscorodriguezpires.dtos.OwnerCreateDTO;
-import org.iesalixar.daw2.franciscorodriguezpires.dwese2526_mascotas_duenos_webapp_franciscorodriguezpires.dtos.OwnerDTO;
-import org.iesalixar.daw2.franciscorodriguezpires.dwese2526_mascotas_duenos_webapp_franciscorodriguezpires.dtos.OwnerDetailDTO;
-import org.iesalixar.daw2.franciscorodriguezpires.dwese2526_mascotas_duenos_webapp_franciscorodriguezpires.dtos.OwnerUpdateDTO;
-import org.iesalixar.daw2.franciscorodriguezpires.dwese2526_mascotas_duenos_webapp_franciscorodriguezpires.dtos.PetDTO;
-import org.iesalixar.daw2.franciscorodriguezpires.dwese2526_mascotas_duenos_webapp_franciscorodriguezpires.entities.Owner;
+import org.iesalixar.daw2.franciscorodriguezpires.webapp.dtos.OwnerCreateDTO;
+import org.iesalixar.daw2.franciscorodriguezpires.webapp.dtos.OwnerDTO;
+import org.iesalixar.daw2.franciscorodriguezpires.webapp.dtos.OwnerDetailDTO;
+import org.iesalixar.daw2.franciscorodriguezpires.webapp.dtos.OwnerUpdateDTO;
+import org.iesalixar.daw2.franciscorodriguezpires.webapp.dtos.PetDTO;
+import org.iesalixar.daw2.franciscorodriguezpires.webapp.entities.Owner;
 
 import java.util.List;
 

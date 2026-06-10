@@ -1,11 +1,11 @@
-package org.iesalixar.daw2.franciscorodriguezpires.dwese2526_mascotas_duenos_webapp_franciscorodriguezpires.mappers;
+package org.iesalixar.daw2.franciscorodriguezpires.webapp.mappers;
 
-import org.iesalixar.daw2.franciscorodriguezpires.dwese2526_mascotas_duenos_webapp_franciscorodriguezpires.dtos.PetCreateDTO;
-import org.iesalixar.daw2.franciscorodriguezpires.dwese2526_mascotas_duenos_webapp_franciscorodriguezpires.dtos.PetDTO;
-import org.iesalixar.daw2.franciscorodriguezpires.dwese2526_mascotas_duenos_webapp_franciscorodriguezpires.dtos.PetDetailDTO;
-import org.iesalixar.daw2.franciscorodriguezpires.dwese2526_mascotas_duenos_webapp_franciscorodriguezpires.dtos.PetUpdateDTO;
-import org.iesalixar.daw2.franciscorodriguezpires.dwese2526_mascotas_duenos_webapp_franciscorodriguezpires.entities.Owner;
-import org.iesalixar.daw2.franciscorodriguezpires.dwese2526_mascotas_duenos_webapp_franciscorodriguezpires.entities.Pet;
+import org.iesalixar.daw2.franciscorodriguezpires.webapp.dtos.PetCreateDTO;
+import org.iesalixar.daw2.franciscorodriguezpires.webapp.dtos.PetDTO;
+import org.iesalixar.daw2.franciscorodriguezpires.webapp.dtos.PetDetailDTO;
+import org.iesalixar.daw2.franciscorodriguezpires.webapp.dtos.PetUpdateDTO;
+import org.iesalixar.daw2.franciscorodriguezpires.webapp.entities.Owner;
+import org.iesalixar.daw2.franciscorodriguezpires.webapp.entities.Pet;
 
 public final class PetMapper {
 

@@ -1,6 +1,6 @@
-package org.iesalixar.daw2.franciscorodriguezpires.dwese2526_mascotas_duenos_webapp_franciscorodriguezpires.repositories;
+package org.iesalixar.daw2.franciscorodriguezpires.webapp.repositories;
 
-import org.iesalixar.daw2.franciscorodriguezpires.dwese2526_mascotas_duenos_webapp_franciscorodriguezpires.entities.Owner;
+import org.iesalixar.daw2.franciscorodriguezpires.webapp.entities.Owner;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;

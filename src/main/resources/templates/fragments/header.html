@@ -1,4 +1,6 @@
-<header th:fragment="header" class="border-bottom bg-light" xmlns:th="http://www.thymeleaf.org">
+<header th:fragment="header" class="border-bottom bg-light"
+        xmlns:th="http://www.thymeleaf.org"
+        xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
     <nav class="navbar navbar-expand-lg">
         <div class="container-fluid">
             <a class="navbar-brand d-flex align-items-center" th:href="@{/}">
@@ -6,7 +8,7 @@
                 <span class="fw-semibold text-primary" th:text="#{msg.app.name}">Mascotas y Dueños</span>
             </a>
 
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu"
+            <button class="navbar-toggler" type="button" data-navbar-toggle="navbarMenu"
                     aria-controls="navbarMenu" aria-expanded="false" th:attr="aria-label=#{msg.header.toggleNavigation}">
                 <span class="navbar-toggler-icon"></span>
             </button>
@@ -30,6 +32,12 @@
                     </li>
                 </ul>
 
+                <div class="d-none d-lg-flex align-items-center me-3"
+                     sec:authorize="isAuthenticated()">
+                    <span class="small text-white-50 fw-medium me-1" th:text="#{msg.header.welcome}">Bienvenido,</span>
+                    <span class="small fw-semibold text-white text-truncate" style="max-width:220px" sec:authentication="name"></span>
+                </div>
+
                 <form method="get" class="d-lg-flex align-items-center me-3" th:action="@{/}">
                     <label for="langSelect" class="visually-hidden" th:text="#{msg.header.language}">Idioma</label>
                     <select id="langSelect" name="lang" class="form-select form-select-sm" onchange="this.form.submit()">
@@ -37,6 +45,43 @@
                         <option value="en" th:selected="${#locale.language == 'en'}" th:text="#{msg.header.english}">English</option>
                     </select>
                 </form>
+
+                <div sec:authorize="!isAuthenticated()" class="me-3">
+                    <a class="btn btn-outline-light btn-sm" th:href="@{/login}" th:text="#{msg.header.login}">Login</a>
+                </div>
+
+                <div sec:authorize="isAuthenticated()" class="dropdown text-end">
+                    <button type="button"
+                            id="userDropdown"
+                            class="btn nav-link dropdown-toggle d-flex align-items-center gap-2 border-0 bg-transparent p-0"
+                            data-user-dropdown-toggle="userDropdownMenu"
+                            aria-haspopup="true"
+                            aria-expanded="false">
+                        <img th:src="@{/images/avatar.svg}" alt="avatar" width="40" height="40"
+                             class="rounded-circle border border-2 border-light-subtle">
+                    </button>
+                    <ul id="userDropdownMenu"
+                        class="dropdown-menu dropdown-menu-end text-small shadow"
+                        aria-labelledby="userDropdown">
+                        <li>
+                            <a class="dropdown-item" th:href="@{/login/forgot-password}">
+                                <span th:text="#{msg.header.changePassword}">Cambiar contraseña</span>
+                            </a>
+                        </li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li>
+                            <form th:action="@{/logout}" method="post" class="m-0">
+                                <input type="hidden"
+                                       th:if="${_csrf != null}"
+                                       th:name="${_csrf.parameterName}"
+                                       th:value="${_csrf.token}">
+                                <button type="submit" class="dropdown-item text-danger">
+                                    <span th:text="#{msg.header.logout}">Cerrar sesión</span>
+                                </button>
+                            </form>
+                        </li>
+                    </ul>
+                </div>
             </div>
         </div>
     </nav>
